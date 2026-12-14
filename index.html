@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GeoLapse | Leitura da Paisagem</title>
 <meta name="claude:search" content="Site de uma página sobre GeoLapse, vídeos curtos em time-lapse de imagens de satélite que mostram a evolução do território ao longo dos anos. Tem secções Como funciona, repositório de reels com filtros e leitor de vídeo (reel completo, antes e depois, teaser), redes sociais, divulgação e contacto. Visual editorial com tipografia Montserrat e Source Serif.">
-<link rel="icon" type="image/png" href="img/logo-gl.png">
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+<link rel="icon" type="image/png" sizes="48x48" href="img/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/favicon-192.png">
 <link rel="apple-touch-icon" href="img/logo-gl.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -346,11 +348,11 @@ img,video{-webkit-user-drag:none;user-drag:none}
    media: ficheiros em media/ (reel completo, swipe antes/depois, teaser).
    links: URL do reel em cada rede (preencher quando publicado). */
 const REELS = [
-  {id:1,title:"Herdade do Cabeço da Flauta",lat:38.49,lon:-9.1,place:"Herdade do Cabeço da Flauta",freguesia:"Castelo",concelho:"Sesimbra",tema:"Floresta e paisagem",de:2002,ate:2026,estado:"publicado",data:"2026-11-24",dur:33,fonte:"Landsat / Copernicus / Airbus / CNES / Maxar Technologies",poster:"media/herdade-reel.jpg",
+  {id:1,title:"Herdade do Cabeço da Flauta",lat:38.49,lon:-9.1,place:"Herdade do Cabeço da Flauta",freguesia:"Castelo",concelho:"Sesimbra",tema:"Floresta e paisagem",de:2002,ate:2026,estado:"publicado",data:"2026-11-24",dur:33,fonte:"Landsat / Copernicus / Airbus / CNES / Maxar Technologies",poster:"media/capa-herdade.jpg",
    media:{reel:"media/herdade-reel.mp4",swipe:"media/herdade-swipe.mp4",teaser:"media/herdade-teaser.mp4"},links:{}},
-  {id:2,title:"Lagoa de Albufeira",lat:38.505,lon:-9.175,place:"Lagoa de Albufeira",freguesia:"Castelo",concelho:"Sesimbra",tema:"Costa e mar",de:2004,ate:2026,estado:"publicado",data:"2026-11-23",dur:29,fonte:"Landsat / Copernicus / Airbus / CNES / Maxar Technologies",poster:"media/lagoa-reel.jpg",
+  {id:2,title:"Lagoa de Albufeira",lat:38.505,lon:-9.175,place:"Lagoa de Albufeira",freguesia:"Castelo",concelho:"Sesimbra",tema:"Costa e mar",de:2004,ate:2026,estado:"publicado",data:"2026-11-23",dur:29,fonte:"Landsat / Copernicus / Airbus / CNES / Maxar Technologies",poster:"media/capa-lagoa.jpg",
    media:{reel:"media/lagoa-reel.mp4",swipe:"media/lagoa-swipe.mp4",teaser:"media/lagoa-teaser.mp4"},links:{}},
-  {id:3,title:"Parque Desportivo do Buçaquinho",lat:40.912,lon:-8.652,place:"Parque Desportivo do Buçaquinho",freguesia:"Cortegaça",concelho:"Ovar",tema:"Cidades a crescer",de:2003,ate:2025,estado:"publicado",data:"2026-12-09",dur:32,fonte:"Landsat / Copernicus / Airbus / CNES / Maxar Technologies",poster:"media/parque-reel.jpg",
+  {id:3,title:"Parque Desportivo do Buçaquinho",lat:40.912,lon:-8.652,place:"Parque Desportivo do Buçaquinho",freguesia:"Cortegaça",concelho:"Ovar",tema:"Cidades a crescer",de:2003,ate:2025,estado:"publicado",data:"2026-12-09",dur:32,fonte:"Landsat / Copernicus / Airbus / CNES / Maxar Technologies",poster:"media/capa-parque.jpg",
    media:{reel:"media/parque-reel.mp4",swipe:"media/parque-swipe.mp4",teaser:"media/parque-teaser.mp4"},links:{}},
   {id:4,title:"Praia Grande do Rodízio",lat:38.805,lon:-9.474,place:"Praia Grande do Rodízio",freguesia:"Colares",concelho:"Sintra",tema:"Costa e mar",estado:"publicado",data:"2026-12-12",dur:31,fonte:"Landsat / Copernicus / Airbus / CNES / Maxar Technologies",poster:"media/capa-rodizio.jpg",
    media:{reel:"media/rodizio-reel.mp4",swipe:"media/rodizio-swipe.mp4",teaser:"media/rodizio-teaser.mp4"},links:{}},
@@ -367,6 +369,17 @@ const REDES = {
   linkedin:{nome:"LinkedIn",desc:"Público técnico e institucional.",url:"https://www.linkedin.com/company/geolapse"}
 };
 /* Os reels publicados saem sempre nas quatro redes. Para ligar a uma publicação concreta, pôr o URL em links:{instagram:"…"} no respetivo reel; sem URL, a ligação vai para o perfil. */
+/* Publicado automático: um reel "breve" com data (quando) e hora passa a "publicado" quando chega essa hora, hora de Lisboa. Sem hora, conta como 21h15. Não exige links: sem URL a ligação vai para o perfil da rede. */
+(()=>{
+  const p=Object.fromEntries(new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Lisbon",hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+  const agora=`${p.year}-${p.month}-${p.day} ${p.hour}:${p.minute}`;
+  REELS.forEach(r=>{
+    if(r.estado!=="breve"||!r.quando)return;
+    const m=/(\d{1,2})h(\d{2})/.exec(r.hora||"");
+    const hh=m?m[1].padStart(2,"0")+":"+m[2]:"21:15";
+    if(agora>=r.quando+" "+hh)r.estado="publicado";
+  });
+})();
 REELS.forEach(r=>{if(r.estado==="publicado"){r.links=Object.assign(Object.fromEntries(Object.entries(REDES).map(([k,v])=>[k,v.url])),r.links||{})}});
 const TABS = {reel:"Reel completo",swipe:"Antes e depois",teaser:"Teaser"};
 /* ===================================== */
@@ -396,7 +409,7 @@ const loc=r=>[r.place,r.freguesia&&"freguesia do "+r.freguesia,r.concelho&&"conc
 function thumb(r){
   return `<div class="thumb" style="background-image:url('${r.poster}')">
    <span class="st ${r.estado==='publicado'?'pub':''}">${r.estado==='publicado'?'PUBLICADO':'EM BREVE'}</span>
-   ${r.dur?`<span class="dur">${r.dur}s</span>`:""}${r.media&&Object.keys(r.media).length?'<span class="play"></span>':""}${r.de?`<span class="yrs">${r.de} → ${r.ate}</span>`:""}</div>`;
+   ${r.dur?`<span class="dur">${r.dur}s</span>`:""}${r.estado==="publicado"&&r.media&&Object.keys(r.media).length?'<span class="play"></span>':""}${r.de?`<span class="yrs">${r.de} → ${r.ate}</span>`:""}</div>`;
 }
 function chips(){
   $("#chips").innerHTML=["Todos",...temas].map(t=>`<button class="chip" aria-pressed="${(t==="Todos"&&!tema)||t===tema}" data-t="${t}">${t}</button>`).join("");
@@ -413,7 +426,7 @@ function render(){
   document.querySelectorAll(".card").forEach(c=>c.onclick=()=>abrir(+c.dataset.i));
 }
 function abrir(i){
-  const r=REELS[i],d=$("#dlg"),ks=Object.keys(r.media);
+  const r=REELS[i],d=$("#dlg"),ks=r.estado==="publicado"?Object.keys(r.media):[];
   const ls=Object.entries(r.links||{}).filter(([k,u])=>u).map(([k,u])=>`<a class="btn" style="padding:8px 16px;font-size:13px;margin:0 8px 8px 0" href="${u}" target="_blank" rel="noopener">${REDES[k]?.nome||k}</a>`).join("")
     || `<p style="font-size:14px;color:var(--suave)">${r.estado==='breve'?'Ainda não publicado. As ligações às redes aparecem aqui quando sair.':'Publicado nas redes do GeoLapse (ver secção Redes).'}</p>`;
   d.innerHTML=`<div class="dlg"><div class="vid">${ks.length?`<video id="pv" controls controlslist="nodownload noremoteplayback" disablepictureinpicture disableremoteplayback playsinline preload="metadata" poster="${r.poster}" src="${r.media[ks[0]]}"></video>
