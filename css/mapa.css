@@ -1,0 +1,53 @@
+/* faixa de avisos */
+header.top{box-shadow:0 2px 14px rgba(0,0,0,.18)}
+.avisos{display:flex;align-items:stretch;background:var(--limao);color:var(--petroleo);border-top:1px solid #2f5a64;font:600 13px Montserrat,system-ui,sans-serif}
+.avisos>b{display:flex;align-items:center;gap:8px;padding:0 16px;background:#0b1d21;color:var(--limao);font-size:11px;letter-spacing:.16em;white-space:nowrap}
+.avisos>b i{width:8px;height:8px;border-radius:50%;background:var(--limao);animation:pisca 1.6s ease-in-out infinite}
+.avisos .viewport{flex:1;overflow:hidden;position:relative}
+.avisos .track{display:inline-flex;white-space:nowrap;animation:corre var(--dur,60s) linear infinite;will-change:transform}
+.avisos .grp{display:inline-flex}
+.avisos .grp>span{line-height:36px;padding-right:44px}
+.avisos .grp>span::before{content:"◆";margin-right:18px;color:var(--turq)}
+.avisos:hover .track,.avisos:focus-within .track,.avisos.pause .track{animation-play-state:paused}
+.avisos button{border:0;background:#0b1d21;color:var(--limao);width:44px;font-size:11px;cursor:pointer}
+@keyframes corre{to{transform:translateX(-50%)}}
+@keyframes pisca{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){.avisos .track{animation:none}.avisos .viewport{overflow-x:auto}.avisos .grp[aria-hidden]{display:none}.avisos>b i{animation:none}.avisos button{display:none}}
+@media(max-width:820px){.avisos>b{padding:0 10px;font-size:10px}.avisos>b i{display:none}.avisos .grp>span{line-height:34px}}
+[id]{scroll-margin-top:112px}
+/* mapa interativo */
+.sr{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.mapbox{grid-template-columns:minmax(280px,360px) 1fr;align-items:start}
+.mapbox svg{max-height:none;touch-action:pan-y;user-select:none}
+#dist path{cursor:pointer;transition:fill .18s}
+#dist path:hover{fill:#e3f59a}
+#dist path.on{fill:#e3f59a;stroke-width:2.4}
+#lbl text{font-family:Montserrat,sans-serif;font-weight:600;fill:#4c6a70;pointer-events:none;paint-order:stroke;stroke:#fff;stroke-opacity:.75;stroke-linejoin:round}
+.mapctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.mapctl select{padding:10px 12px;border:1px solid var(--linha);border-radius:10px;background:#fff;color:var(--tinta);font-size:14px;min-height:44px;flex:1;min-width:180px}
+.mapctl .chip{min-width:44px;min-height:44px;text-align:center}
+.dleg{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:6px 0 4px;font:600 12px Montserrat;color:var(--suave)}
+.dleg i{display:inline-block;width:26px;height:12px;border:1px solid #122b30;border-radius:3px}
+.mapcard{margin:14px 0 8px;padding:12px;background:#fff;border:1px solid var(--linha);border-radius:14px;min-height:100px}
+.mapcard .mh{font:600 14px Montserrat;margin:0 0 8px;color:var(--tinta)}
+.mapcard .mk{font:13px Montserrat;color:var(--suave);margin:0 0 6px}
+.mapcard .mk a{color:var(--turq);font-weight:600}
+.mc{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:0;background:none;padding:6px;border-radius:10px;cursor:pointer;color:inherit;font-family:inherit}
+.mc:hover,.mc:focus-visible{background:var(--papel);outline:none}
+.mt{flex:0 0 46px;height:64px;border-radius:8px;background-size:cover;background-position:center;background-color:var(--petroleo)}
+.mc b{display:block;font:600 14px Montserrat}
+.mc small{display:block;font:13px/1.35 Montserrat;color:var(--suave);margin-top:2px}
+@media(max-width:820px){.mapbox{grid-template-columns:1fr}.mapbox svg{max-width:340px}}
+/* guia didático */
+.steps.q4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:1000px){.steps.q4{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.steps.q4{grid-template-columns:1fr}}
+.gloss{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;margin-top:14px}
+@media(max-width:820px){.gloss{grid-template-columns:1fr}}
+.gloss details{background:#fff;border:1px solid var(--linha);border-radius:12px;padding:0 16px}
+.gloss summary{cursor:pointer;list-style:none;padding:14px 0;font:600 15px Montserrat;display:flex;justify-content:space-between;gap:12px;min-height:48px;align-items:center}
+.gloss summary::-webkit-details-marker{display:none}
+.gloss summary::after{content:"+";font-size:20px;color:var(--turq)}
+.gloss details[open] summary::after{content:"–"}
+.gloss details p{font-size:16px;color:var(--suave);padding:0 0 14px}
+.guia h3.sec{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--suave);margin:44px 0 0}
