@@ -293,7 +293,7 @@ img,video{-webkit-user-drag:none;user-drag:none}
   <div class="chips" id="chips"></div>
   <div class="grid" id="grid"></div>
   <div class="empty" id="empty">Sem resultados para este filtro.</div>
-  <p class="note">Novos GeoLapses saem às segundas, quartas e sextas, às 21h15. Cada reel publicado tem aqui as ligações para as redes onde saiu.</p>
+  <p class="note">Novos GeoLapses saem às segundas, quartas e sextas, às 19h. Cada reel publicado tem aqui as ligações para as redes onde saiu.</p>
 </div></section>
 
 <section class="guia" id="guia"><div class="wrap">
@@ -356,9 +356,9 @@ const REELS = [
    media:{reel:"media/parque-reel.mp4",swipe:"media/parque-swipe.mp4",teaser:"media/parque-teaser.mp4"},links:{}},
   {id:4,title:"Praia Grande do Rodízio",lat:38.805,lon:-9.474,place:"Praia Grande do Rodízio",freguesia:"Colares",concelho:"Sintra",tema:"Costa e mar",estado:"publicado",data:"2026-12-12",dur:31,fonte:"Landsat / Copernicus / Airbus / CNES / Maxar Technologies",poster:"media/capa-rodizio.jpg",
    media:{reel:"media/rodizio-reel.mp4",swipe:"media/rodizio-swipe.mp4",teaser:"media/rodizio-teaser.mp4"},links:{}},
-  {id:5,title:"Praia do Meco",lat:38.478,lon:-9.206,place:"Praia do Meco",freguesia:"Castelo",concelho:"Sesimbra",tema:"Costa e mar",estado:"breve",data:"2026-12-14",quando:"2026-12-14",hora:"21h15",poster:"media/capa-meco.jpg",media:{},links:{}},
-  {id:6,title:"Aldeamento Bloom Marinha",lat:38.703,lon:-9.457,place:"Aldeamento Bloom Marinha",freguesia:"União de Freguesias de Cascais e Estoril",concelho:"Cascais",tema:"Cidades a crescer",estado:"breve",data:"2026-12-16",quando:"2026-12-16",hora:"21h15",poster:"media/capa-bloom-marinha.jpg",media:{},links:{}},
-  {id:8,title:"Praia de São Torpes",lat:37.9,lon:-8.795,place:"Praia de São Torpes",freguesia:"Sines",concelho:"Sines",tema:"Costa e mar",estado:"breve",data:"2026-12-18",quando:"2026-12-18",hora:"21h15",poster:"media/capa-sao-torpes.jpg",media:{},links:{}},
+  {id:5,title:"Praia do Meco",lat:38.478,lon:-9.206,place:"Praia do Meco",freguesia:"Castelo",concelho:"Sesimbra",tema:"Costa e mar",estado:"breve",data:"2026-12-14",quando:"2026-12-14",hora:"19h",poster:"media/capa-meco.jpg",media:{},links:{}},
+  {id:6,title:"Aldeamento Bloom Marinha",lat:38.703,lon:-9.457,place:"Aldeamento Bloom Marinha",freguesia:"União de Freguesias de Cascais e Estoril",concelho:"Cascais",tema:"Cidades a crescer",estado:"breve",data:"2026-12-16",quando:"2026-12-16",hora:"19h",poster:"media/capa-bloom-marinha.jpg",media:{},links:{}},
+  {id:8,title:"Praia de São Torpes",lat:37.9,lon:-8.795,place:"Praia de São Torpes",freguesia:"Sines",concelho:"Sines",tema:"Costa e mar",estado:"breve",data:"2026-12-18",quando:"2026-12-18",hora:"19h",poster:"media/capa-sao-torpes.jpg",media:{},links:{}},
   {id:7,title:"Mina do Barroso",lat:41.76,lon:-7.69,place:"Mina do Barroso",concelho:"Boticas",tema:"Indústria e energia",de:2003,ate:2025,estado:"publicado",data:"2026-12-10",dur:41,fonte:"Landsat / Copernicus / Airbus / CNES / Maxar Technologies",poster:"media/capa-mina-barroso.jpg",
    media:{reel:"media/mina-barroso-reel.mp4",swipe:"media/mina-barroso-swipe.mp4",teaser:"media/mina-barroso-teaser.mp4"},links:{}}
 ];
@@ -369,14 +369,14 @@ const REDES = {
   linkedin:{nome:"LinkedIn",desc:"Público técnico e institucional.",url:"https://www.linkedin.com/company/geolapse"}
 };
 /* Os reels publicados saem sempre nas quatro redes. Para ligar a uma publicação concreta, pôr o URL em links:{instagram:"…"} no respetivo reel; sem URL, a ligação vai para o perfil. */
-/* Publicado automático: um reel "breve" com data (quando) e hora passa a "publicado" quando chega essa hora, hora de Lisboa. Sem hora, conta como 21h15. Não exige links: sem URL a ligação vai para o perfil da rede. */
+/* Publicado automático: um reel "breve" com data (quando) e hora passa a "publicado" quando chega essa hora, hora de Lisboa. Sem hora, conta como 19h. Não exige links: sem URL a ligação vai para o perfil da rede. */
 (()=>{
   const p=Object.fromEntries(new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Lisbon",hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"}).formatToParts(new Date()).map(x=>[x.type,x.value]));
   const agora=`${p.year}-${p.month}-${p.day} ${p.hour}:${p.minute}`;
   REELS.forEach(r=>{
     if(r.estado!=="breve"||!r.quando)return;
-    const m=/(\d{1,2})h(\d{2})/.exec(r.hora||"");
-    const hh=m?m[1].padStart(2,"0")+":"+m[2]:"21:15";
+    const m=/(\d{1,2})h(\d{2})?/.exec(r.hora||"");
+    const hh=m?m[1].padStart(2,"0")+":"+(m[2]||"00"):"19:00";
     if(agora>=r.quando+" "+hh)r.estado="publicado";
   });
 })();
