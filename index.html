@@ -120,6 +120,9 @@ th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--suav
 .capa{margin-top:16px;border-radius:16px;overflow:hidden;border:1px solid var(--linha)}
 .maps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .maps img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:12px;border:1px solid var(--linha)}
+.apoio-txt{max-width:640px;margin:10px 0 0}
+.apoio-btns .btn.ghost{color:var(--petroleo);border-color:var(--petroleo)}
+.apoio-nota{font-size:14px;margin-top:16px;max-width:640px;opacity:.75}
 .cta{background:var(--petroleo);color:#fff;text-align:center}
 .cta p{color:#b9cecd;margin:0 auto 24px;max-width:560px}
 footer{background:#0b1d21;color:#8fb0b3;font:13px Montserrat;padding:26px 0}
@@ -219,7 +222,7 @@ img,video{-webkit-user-drag:none;user-drag:none}
 <header class="top"><div class="wrap">
   <a class="logo" href="#topo"><img src="img/logo-gl.png" alt="Emblema GeoLapse">GeoLapse</a>
   <button class="menubtn" id="menubtn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
-  <nav id="nav"><a href="#como">Como funciona</a><a href="#repositorio">Reels</a><a href="#guia">Guia</a><a href="#redes">Redes</a><a href="#contacto">Contacto</a></nav>
+  <nav id="nav"><a href="#como">Como funciona</a><a href="#repositorio">Reels</a><a href="#guia">Guia</a><a href="#redes">Redes</a><a href="#apoiar">Apoiar</a><a href="#contacto">Contacto</a></nav>
 </div>
 <div class="avisos" id="avisos" role="region" aria-label="Avisos importantes"><b><i aria-hidden="true"></i>AVISOS</b><div class="viewport"><div class="track" id="avtrack"></div></div><button type="button" id="avpause" aria-label="Pausar avisos">❚❚</button></div>
 </header>
@@ -325,6 +328,17 @@ img,video{-webkit-user-drag:none;user-drag:none}
   <div class="kicker">Canais</div>
   <h2>Onde publicamos.</h2>
   <div class="chan" id="chan"></div>
+</div></section>
+
+<section id="apoiar" style="padding-top:0"><div class="wrap">
+  <div class="kicker">Contribuições</div>
+  <h2>Apoie o GeoLapse.</h2>
+  <p class="apoio-txt">O GeoLapse é um projeto independente e de acesso livre. Os reels são produzidos com imagens de satélite de várias fontes, tempo de análise e edição. Se o trabalho lhe é útil, pode contribuir com um valor à sua escolha. Qualquer contribuição é bem-vinda e ajuda a manter novos GeoLapses a sair todas as semanas.</p>
+  <div class="btns apoio-btns">
+    <a class="btn" href="https://paypal.me/apedrodrigues" target="_blank" rel="noopener noreferrer">Contribuir por PayPal</a>
+    <a class="btn ghost" href="https://revolut.me/apedrodrigues" target="_blank" rel="noopener noreferrer">Contribuir por Revolut</a>
+  </div>
+  <p class="apoio-nota">Contribuição voluntária, sem valor mínimo. O pagamento é feito nas páginas do PayPal e do Revolut; este site não recebe nem guarda dados de pagamento.</p>
 </div></section>
 
 <section class="cta" id="contacto"><div class="wrap">
