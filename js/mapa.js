@@ -13,7 +13,7 @@ const plural=(n,a,b)=>n+" "+(n===1?a:b);
   if(!trk)return;
   const L=REELS.filter(r=>r.estado==="breve"&&r.quando).sort((a,b)=>a.quando.localeCompare(b.quando)).slice(0,3);
   const it=L.map((r,i)=>(i===0?"Próximo GeoLapse: ":"A seguir: ")+r.title+" ("+r.concelho+") · "+estTxt(r));
-  it.push("Novos reels às segundas, quartas e sextas, às 21h15, no Instagram, TikTok, Facebook e LinkedIn.");
+  it.push("Novos reels às segundas, quartas e sextas, às 19h, no Instagram, TikTok, Facebook e LinkedIn.");
   it.push("Às terças e quintas: teaser e antes e depois nos stories.");
   it.push("Quer ver o seu local? Sugira um sítio por mensagem no Instagram.");
   it.push("Aviso: as posições no mapa são aproximadas.");
