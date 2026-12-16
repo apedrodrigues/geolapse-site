@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="img/logo-gl.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Montserrat:wght@400;600;800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
 :root{
   --petroleo:#122b30; --petroleo2:#1a3d45; --turq:#1b8aa0; --limao:#d4f05a;
@@ -131,6 +131,21 @@ th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--suav
 .apoio-txt{max-width:640px;margin:10px 0 0}
 .apoio-btns .btn.ghost{color:var(--petroleo);border-color:var(--petroleo)}
 .apoio-nota{font-size:14px;margin-top:16px;max-width:640px;opacity:.75}
+/* --- Temas: ficha técnica no estilo dos destaques --- */
+.themes .tema{position:relative;border:0;text-align:left;font:inherit;cursor:pointer;display:flex;flex-direction:column;min-height:200px;border-radius:14px;padding:20px 22px 18px;background:var(--petroleo);color:#fff;transition:transform .15s,box-shadow .15s}
+.themes .tema:nth-child(even){background:var(--petroleo2)}
+.themes .tema::before,.themes .tema::after{content:"";position:absolute;width:14px;height:14px;border:2px solid var(--limao);pointer-events:none}
+.themes .tema::before{top:8px;left:8px;border-right:0;border-bottom:0}
+.themes .tema::after{bottom:8px;right:8px;border-left:0;border-top:0}
+.themes .tema:hover,.themes .tema:focus-visible{transform:translateY(-3px);box-shadow:0 10px 24px rgba(18,43,48,.25)}
+.tema .ic{width:44px;height:44px;margin:6px 0 12px;position:relative}
+.tema .ic::before,.tema .ic::after{content:"";position:absolute;background:rgba(212,240,90,.35)}
+.tema .ic::before{left:50%;top:-6px;bottom:-6px;width:1px}
+.tema .ic::after{top:50%;left:-6px;right:-6px;height:1px}
+.tema .ic svg{position:relative;width:44px;height:44px;stroke:var(--limao);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tema h3{font-size:16px;color:var(--limao);margin:0 0 6px}
+.tema p{font-size:15px;color:#b9cecd;margin:0}
+.tema .n{margin-top:auto;padding-top:14px;font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--limao)}
 .cta{background:var(--petroleo);color:#fff;text-align:center}
 .cta p{color:#b9cecd;margin:0 auto 24px;max-width:560px}
 footer{background:#0b1d21;color:#8fb0b3;font:13px Montserrat;padding:26px 0}
@@ -322,13 +337,13 @@ img,video{-webkit-user-drag:none;user-drag:none}
 <section id="temas"><div class="wrap">
   <div class="kicker">Séries</div>
   <h2>Temas recorrentes.</h2>
-  <p class="lead">Rubricas fixas ajudam a criar hábito e facilitam a procura no repositório.</p>
+  <p class="lead">Rubricas fixas ajudam a criar hábito e facilitam a procura no repositório. Toque num tema para ver só esses reels.</p>
   <div class="themes">
-    <div class="theme"><h3>Costa e mar</h3><p>Linha de costa, lagoas, dunas e barras.</p></div>
-    <div class="theme"><h3>Floresta e paisagem</h3><p>Pinhais, herdades, uso do solo e regeneração.</p></div>
-    <div class="theme"><h3>Cidades a crescer</h3><p>Expansão urbana, novas urbanizações, equipamentos e infraestruturas.</p></div>
-    <div class="theme"><h3>Água</h3><p>Albufeiras, rios, secas e cheias.</p></div>
-    <div class="theme"><h3>Indústria e energia</h3><p>Minas, pedreiras, parques solares e zonas industriais.</p></div>
+    <button type="button" class="tema" data-tema="Costa e mar"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 5-2M2 15c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 5-2"/></svg></div><h3>Costa e mar</h3><p>Linha de costa, lagoas, dunas e barras.</p><span class="n"></span></button>
+    <button type="button" class="tema" data-tema="Floresta e paisagem"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l5 7h-3l4 6H6l4-6H7zM12 16v5"/></svg></div><h3>Floresta e paisagem</h3><p>Pinhais, herdades, uso do solo e regeneração.</p><span class="n"></span></button>
+    <button type="button" class="tema" data-tema="Cidades a crescer"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V9h6v12M10 21V4h7v17M17 21v-9h3v9M3 21h18M13 8h1M13 12h1M13 16h1"/></svg></div><h3>Cidades a crescer</h3><p>Expansão urbana, novas urbanizações, equipamentos e infraestruturas.</p><span class="n"></span></button>
+    <button type="button" class="tema" data-tema="Água"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/></svg></div><h3>Água</h3><p>Albufeiras, rios, secas e cheias.</p><span class="n"></span></button>
+    <button type="button" class="tema" data-tema="Indústria e energia"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V11l6 3v-3l6 3V6h3v15zM7 21v-3M12 21v-3M17 21v-3"/></svg></div><h3>Indústria e energia</h3><p>Minas, pedreiras, parques solares e zonas industriais.</p><span class="n"></span></button>
   </div>
 </div></section>
 
@@ -468,6 +483,13 @@ function abrir(i){
 }
 $("#dlg").addEventListener("click",e=>{if(e.target.id==="dlg")e.target.close()});
 abrirPorLink();addEventListener("hashchange",abrirPorLink);
+/* Temas clicáveis com contador */
+document.querySelectorAll(".tema[data-tema]").forEach(b=>{
+  const t=b.dataset.tema,n=REELS.filter(r=>r.tema===t&&r.estado==="publicado").length;
+  b.querySelector(".n").textContent=n===0?"Em breve":String(n).padStart(2,"0")+(n===1?" reel":" reels");
+  b.addEventListener("click",()=>{tema=n===0?"":t;mapSel=null;chips();render();document.getElementById("repositorio").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})});
+});
+
 $("#dlg").addEventListener("close",()=>{try{if(/^#reel-/.test(location.hash))history.replaceState(null,"",location.pathname+location.search+"#repositorio")}catch(e){}
   const v=$("#pv");if(v){v.pause();v.removeAttribute("src");v.load();}});
 ["q","plat","ord","est","conc","ano"].forEach(id=>$("#"+id).addEventListener("input",render));
