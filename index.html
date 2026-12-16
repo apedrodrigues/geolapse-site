@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GeoLapse | Leitura da Paisagem</title>
+<meta name="description" content="GeoLapse: repositório de time-lapses de imagens de satélite que mostram a evolução do território português ao longo dos anos.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GeoLapse">
+<meta property="og:title" content="GeoLapse | Leitura da Paisagem">
+<meta property="og:description" content="O território muda. Nós mostramos como. Time-lapses de satélite de locais de Portugal.">
+<meta property="og:url" content="https://geolapse.netlify.app/">
+<meta property="og:image" content="https://geolapse.netlify.app/media/capa-herdade.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="Site de uma página sobre GeoLapse, vídeos curtos em time-lapse de imagens de satélite que mostram a evolução do território ao longo dos anos. Tem secções Como funciona, repositório de reels com filtros e leitor de vídeo (reel completo, antes e depois, teaser), redes sociais, divulgação e contacto. Visual editorial com tipografia Montserrat e Source Serif.">
 <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
 <link rel="icon" type="image/png" sizes="48x48" href="img/favicon-48.png">
@@ -439,6 +447,8 @@ function render(){
   $("#empty").style.display=L.length?"none":"block";
   document.querySelectorAll(".card").forEach(c=>c.onclick=()=>abrir(+c.dataset.i));
 }
+function slugReel(r){const m=/capa-([a-z0-9-]+)\./.exec(r.poster||"");return m?m[1]:"r"+r.id}
+function abrirPorLink(){const m=/^#reel-(.+)$/.exec(location.hash);if(!m)return;const i=REELS.findIndex(r=>slugReel(r)===m[1]);if(i>=0&&!$("#dlg").open)abrir(i)}
 function abrir(i){
   const r=REELS[i],d=$("#dlg"),ks=r.estado==="publicado"?Object.keys(r.media):[];
   const ls=Object.entries(r.links||{}).filter(([k,u])=>u).map(([k,u])=>`<a class="btn" style="padding:8px 16px;font-size:13px;margin:0 8px 8px 0" href="${u}" target="_blank" rel="noopener">${REDES[k]?.nome||k}</a>`).join("")
@@ -454,9 +464,12 @@ function abrir(i){
     d.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-pressed",x===b));
   });
   d.showModal();
+  try{history.replaceState(null,"","#reel-"+slugReel(r))}catch(e){}
 }
 $("#dlg").addEventListener("click",e=>{if(e.target.id==="dlg")e.target.close()});
-$("#dlg").addEventListener("close",()=>{const v=$("#pv");if(v){v.pause();v.removeAttribute("src");v.load();}});
+abrirPorLink();addEventListener("hashchange",abrirPorLink);
+$("#dlg").addEventListener("close",()=>{try{if(/^#reel-/.test(location.hash))history.replaceState(null,"",location.pathname+location.search+"#repositorio")}catch(e){}
+  const v=$("#pv");if(v){v.pause();v.removeAttribute("src");v.load();}});
 ["q","plat","ord","est","conc","ano"].forEach(id=>$("#"+id).addEventListener("input",render));
 
 const brevesN=REELS.filter(r=>r.estado==="breve").length, pubN=REELS.length-brevesN;
