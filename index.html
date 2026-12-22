@@ -547,6 +547,16 @@ chips();render();
   $("#maplimpar").onclick=limpar;
   desenhar();
 })();
+/* Logótipo: volta ao início como um refresh (limpa filtros, mapa, reel aberto e posição). */
+(()=>{
+  const a=document.querySelector("header.top .logo");if(!a)return;
+  a.addEventListener("click",e=>{
+    if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;
+    e.preventDefault();
+    try{history.scrollRestoration="manual";history.replaceState(null,"",location.pathname+location.search)}catch(x){}
+    scrollTo(0,0);location.reload();
+  });
+})();
 (()=>{
   const b=$("#menubtn"),n=$("#nav");
   const set=o=>{n.classList.toggle("open",o);b.setAttribute("aria-expanded",o);b.setAttribute("aria-label",o?"Fechar menu":"Abrir menu")};
